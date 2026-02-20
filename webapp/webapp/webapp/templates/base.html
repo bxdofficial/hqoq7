@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="{% block meta_description %}حقوقي - منصة قانونية مصرية احترافية تربط العملاء بالمحامين المرخصين بشكل آمن وموثوق{% endblock %}" />
+  <meta name="keywords" content="محامي, قانون, مصر, استشارة قانونية, محامين, قضايا, منصة قانونية" />
+  <meta name="author" content="حقوقي" />
+  <meta name="theme-color" content="#0a0f1c" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="{% block og_title %}حقوقي - منصة قانونية مصرية{% endblock %}" />
+  <meta property="og:description" content="منصة قانونية مصرية احترافية تربط العملاء بالمحامين المرخصين" />
+  <meta property="og:url" content="{{ request.url }}" />
+  <meta property="og:site_name" content="حقوقي" />
+  <meta property="og:locale" content="ar_EG" />
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حقوقي - منصة قانونية مصرية" />
+  <meta name="twitter:description" content="منصة قانونية مصرية احترافية تربط العملاء بالمحامين المرخصين" />
+  
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="حقوقي" />
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+  
+  <title>{% block title %}حقوقي{% endblock %}</title>
+  
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/design-system.css" />
+  <link rel="stylesheet" href="/static/css/pages.css" />
+  
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+  
+  <!-- Skip to main content (Accessibility) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only">تخطي إلى المحتوى الرئيسي</a>
+  
+  <!-- Header / Navbar -->
+  <header class="navbar" role="banner">
+    <a class="navbar-brand" href="/" aria-label="الصفحة الرئيسية">
+      <span class="navbar-brand-icon" aria-hidden="true">⚖️</span>
+      <span class="navbar-brand-text">حقوقي</span>
+    </a>
+    
+    <nav class="navbar-nav" role="navigation" aria-label="التنقل الرئيسي">
+      <a href="/" class="navbar-link {% if request.url.path == '/' %}active{% endif %}" aria-current="{% if request.url.path == '/' %}page{% endif %}">
+        <i data-lucide="home" style="width:18px;height:18px" aria-hidden="true"></i>
+        <span>الرئيسية</span>
+      </a>
+      
+      <a href="/search" class="navbar-link {% if request.url.path == '/search' %}active{% endif %}">
+        <i data-lucide="search" style="width:18px;height:18px" aria-hidden="true"></i>
+        <span>ابحث عن محامي</span>
+      </a>
+      
+      <a href="/pricing" class="navbar-link {% if request.url.path == '/pricing' %}active{% endif %}">
+        <i data-lucide="credit-card" style="width:18px;height:18px" aria-hidden="true"></i>
+        <span>الأسعار</span>
+      </a>
+      
+      {% if user %}
+        <a href="/dashboard" class="navbar-link {% if request.url.path == '/dashboard' %}active{% endif %}">
+          <i data-lucide="layout-dashboard" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span>لوحة التحكم</span>
+        </a>
+        
+        <a href="/ai-assistant" class="navbar-link {% if request.url.path == '/ai-assistant' %}active{% endif %}">
+          <i data-lucide="bot" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span>المساعد الذكي</span>
+        </a>
+        
+        <a href="/notifications" class="navbar-link {% if request.url.path == '/notifications' %}active{% endif %}" aria-label="الإشعارات">
+          <i data-lucide="bell" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span class="hidden md:inline">الإشعارات</span>
+        </a>
+        
+        {% if user.user_type == 'admin' %}
+        <a href="/admin" class="navbar-link {% if '/admin' in request.url.path %}active{% endif %}">
+          <i data-lucide="shield" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span>الإدارة</span>
+        </a>
+        {% endif %}
+        
+        <div class="navbar-divider" style="width:1px;height:24px;background:var(--border-default);margin:0 8px;"></div>
+        
+        <a href="/profile" class="navbar-link {% if request.url.path == '/profile' %}active{% endif %}">
+          <i data-lucide="user" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span>{{ user.full_name if user.full_name else 'الملف الشخصي' }}</span>
+        </a>
+        
+        <a href="/logout" class="btn btn-sm btn-ghost">
+          <i data-lucide="log-out" style="width:16px;height:16px" aria-hidden="true"></i>
+          <span>خروج</span>
+        </a>
+      {% else %}
+        <a href="/login" class="navbar-link {% if request.url.path == '/login' %}active{% endif %}">
+          <i data-lucide="log-in" style="width:18px;height:18px" aria-hidden="true"></i>
+          <span>دخول</span>
+        </a>
+        
+        <a href="/register" class="btn btn-gold btn-sm">
+          <i data-lucide="user-plus" style="width:16px;height:16px" aria-hidden="true"></i>
+          <span>إنشاء حساب</span>
+        </a>
+      {% endif %}
+    </nav>
+    
+    <!-- Mobile Menu Toggle -->
+    <button class="navbar-toggle" aria-label="فتح القائمة" aria-expanded="false" onclick="toggleMobileMenu()">
+      <i data-lucide="menu" style="width:24px;height:24px"></i>
+    </button>
+  </header>
+  
+  <!-- Main Content -->
+  <main id="main-content" role="main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h4>⚖️ حقوقي</h4>
+        <p style="color: var(--text-secondary); font-size: 14px; line-height: 1.8;">
+          منصة قانونية مصرية احترافية تربط العملاء بالمحامين المرخصين بشكل آمن وموثوق. نسعى لتوفير أفضل تجربة قانونية رقمية في مصر.
+        </p>
+        <div style="margin-top: var(--space-4);">
+          <span class="badge badge-success">
+            <i data-lucide="shield-check" style="width:12px;height:12px"></i>
+            منصة موثوقة
+          </span>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="/">الرئيسية</a></li>
+          <li><a href="/search">البحث عن محامي</a></li>
+          <li><a href="/pricing">الأسعار والباقات</a></li>
+          <li><a href="/register">إنشاء حساب</a></li>
+          <li><a href="/login">تسجيل الدخول</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>خدماتنا</h4>
+        <ul>
+          <li><a href="#">الاستشارات القانونية</a></li>
+          <li><a href="#">إدارة القضايا</a></li>
+          <li><a href="#">التوثيق القانوني</a></li>
+          <li><a href="#">المساعد الذكي</a></li>
+          <li><a href="#">حجز المواعيد</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>الدعم والمساعدة</h4>
+        <ul>
+          <li><a href="/faq">الأسئلة الشائعة</a></li>
+          <li><a href="/terms">الشروط والأحكام</a></li>
+          <li><a href="/privacy">سياسة الخصوصية</a></li>
+          <li><a href="/contact">اتصل بنا</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>
+            <a href="mailto:support@hoqouqi.com" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="mail" style="width:16px;height:16px"></i>
+              support@hoqouqi.com
+            </a>
+          </li>
+          <li>
+            <a href="tel:+201234567890" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="phone" style="width:16px;height:16px"></i>
+              +20 123 456 7890
+            </a>
+          </li>
+          <li>
+            <a href="#" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="map-pin" style="width:16px;height:16px"></i>
+              القاهرة، مصر
+            </a>
+          </li>
+          <li>
+            <a href="#" style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="clock" style="width:16px;height:16px"></i>
+              24/7 دعم متواصل
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2024 حقوقي - جميع الحقوق محفوظة</p>
+      <div class="social-links">
+        <a href="#" title="Facebook" aria-label="Facebook">
+          <i data-lucide="facebook" style="width:18px;height:18px"></i>
+        </a>
+        <a href="#" title="Twitter" aria-label="Twitter">
+          <i data-lucide="twitter" style="width:18px;height:18px"></i>
+        </a>
+        <a href="#" title="LinkedIn" aria-label="LinkedIn">
+          <i data-lucide="linkedin" style="width:18px;height:18px"></i>
+        </a>
+        <a href="#" title="Instagram" aria-label="Instagram">
+          <i data-lucide="instagram" style="width:18px;height:18px"></i>
+        </a>
+        <a href="#" title="YouTube" aria-label="YouTube">
+          <i data-lucide="youtube" style="width:18px;height:18px"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Scripts -->
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const nav = document.querySelector('.navbar-nav');
+      nav.classList.toggle('mobile-open');
+    }
+    
+    // Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js')
+          .then(function(registration) {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(function(err) {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+  </script>
+  {% block scripts %}{% endblock %}
+  
+  <!-- Accessibility: Screen reader only styles -->
+  <style>
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .sr-only.focus\\:not-sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: var(--space-2) var(--space-4);
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      background: var(--accent-gold);
+      color: var(--text-inverse);
+    }
+  </style>
+</body>
+</html>
